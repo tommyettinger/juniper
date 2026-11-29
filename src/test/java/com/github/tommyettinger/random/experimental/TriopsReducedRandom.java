@@ -24,6 +24,8 @@ import com.github.tommyettinger.random.EnhancedRandom;
 import java.math.BigInteger;
 
 /**
+ * Passes 256TB of PractRand testing with no anomalies. Passes ICE/IICE tests.
+ * Period is 2 to the 192, with one stream.
  */
 public class TriopsReducedRandom extends EnhancedRandom {
 	@Override
