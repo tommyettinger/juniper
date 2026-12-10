@@ -165,6 +165,7 @@ public final class Generators {
 		randomList.add(new TriopsRandom(1, 1, 1));
 		randomList.add(new TriopsReducedRandom(1, 1, 1));
 		randomList.add(new Coop32Random(1, 1, 1));
+		randomList.add(new HeavenlyRandom(1, 1));
 	}
 
 	public static int randomCount = randomList.size();

@@ -1,0 +1,1 @@
+Lowest mode: 72.00000 has mean amount 0.0170539021  FAIL 💀 for HeavenlyRandom
