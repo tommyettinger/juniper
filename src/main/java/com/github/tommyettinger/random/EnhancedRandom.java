@@ -104,11 +104,33 @@ public abstract class EnhancedRandom extends Random implements Externalizable {
 	/**
 	 * Uses {@link Math#random()} to hastily put together a not-especially-uniform {@code long} value,
 	 * meant only to produce a seed when no seed was specified (the "I don't care" seed).
+	 * <br>
+	 * This gets two random {@code double} values from Math.random() because each one only has about 53 random bits,
+	 * and we want 64 random bits. This returns
+	 * {@code (long) ((Math.random() - 0.5) * 0x1p52) ^ (long) ((Math.random() - 0.5) * 0x1p64)}.
+	 * {@code 0x1p52} is the same as {@code 4.503599627370496E15} , for porting to environments without hexadecimal
+	 * floating-point literals. {@code 0x1p64} is the same as {@code 1.8446744073709552E19} .
 	 *
 	 * @return a kind-of-uniform {@code long} value
 	 */
 	public static long seedFromMath() {
 		return (long) ((Math.random() - 0.5) * 0x1p52) ^ (long) ((Math.random() - 0.5) * 0x1p64);
+	}
+
+	/**
+	 * Uses {@link Math#random()} to hastily put together a not-especially-uniform {@code int} value,
+	 * meant only to produce a seed when no seed was specified (the "I don't care" seed).
+	 * <br>
+	 * This only queries one random {@code double} value from Math.random(), and sends it to
+	 * {@link BitConversion#doubleToLowIntBits(double)} to extract the low-order 32 mantissa bits as an {@code int}.
+	 * Because just using the low-order bits of Math.random() has a bias against setting the lowest few bits, this
+	 * actually returns {@code BitConversion.doubleToLowIntBits(512.0 - Math.random())}. There's probably some bias
+	 * still, but it's much less noticeable, and this is intended for generators where you don't care about the seed.
+	 *
+	 * @return a kind-of-uniform {@code int} value
+	 */
+	protected static int intSeedFromMath() {
+		return BitConversion.doubleToLowIntBits(512.0 - Math.random());
 	}
 
 	/**
