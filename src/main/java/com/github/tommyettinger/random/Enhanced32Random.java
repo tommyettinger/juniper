@@ -368,7 +368,7 @@ public abstract class Enhanced32Random extends EnhancedRandom {
 	 * sequence
 	 */
 	public boolean nextBoolean() {
-		return nextInt() < 0L;
+		return nextInt() < 0;
 	}
 
 	/**
