@@ -33,8 +33,8 @@ import java.util.Random;
  * Useful traits of this generator are that it has exactly one {@code long} of state, and that all values are
  * permitted for that state.
  * <br>
- * The name CounterQoaxs is an abbreviation of the operations it uses: a counter, Quad (squaring state), OR, Add,
- * XOR-Shift. The suggested pronunciation is "quack-sis." The QOA operation is a direct descendant of the XQO operation
+ * The name CounterQoaxr is an abbreviation of the operations it uses: a counter, Quad (squaring state), OR, Add,
+ * XOR-Rotate. The suggested pronunciation is "quack-sir." The QOA operation is a direct descendant of the XQO operation
  * found in <a href="https://github.com/skeeto/hash-prospector/issues/23">this hash-prospector issue</a> by fp64 and
  * Marc B. Reynolds, among others. It is also related to the formula for the nth triangular number,
  * {@code (n + n * n) / 2}, which is a bijection mod n if you can compute it without overflow.
@@ -47,7 +47,7 @@ import java.util.Random;
  * This implements all methods from {@link EnhancedRandom}, including the {@link #skip(long)} method. It
  * implements {@link #previousLong()} without using skip().
  */
-public class CounterQoaxsRandom extends EnhancedRandom {
+public class CounterQoaxrRandom extends EnhancedRandom {
 
 	/**
 	 * The only long state variable; can be any {@code long}.
@@ -55,18 +55,18 @@ public class CounterQoaxsRandom extends EnhancedRandom {
 	public long state;
 
 	/**
-	 * Creates a new CounterQoaxsRandom with a random state.
+	 * Creates a new CounterQoaxrRandom with a random state.
 	 */
-	public CounterQoaxsRandom() {
+	public CounterQoaxrRandom() {
 		this(EnhancedRandom.seedFromMath());
 	}
 
 	/**
-	 * Creates a new CounterQoaxsRandom with the given state; all {@code long} values are permitted.
+	 * Creates a new CounterQoaxrRandom with the given state; all {@code long} values are permitted.
 	 *
 	 * @param state any {@code long} value
 	 */
-	public CounterQoaxsRandom(long state) {
+	public CounterQoaxrRandom(long state) {
 		super(state);
 		this.state = state;
 	}
@@ -162,40 +162,40 @@ public class CounterQoaxsRandom extends EnhancedRandom {
 	@Override
 	public long nextLong() {
 		long s = (state += 7777777777777777777L);
-		s ^= s >>> 28;
+		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
 		s += s * s | 77L;
-		return s ^ s >>> 27;
+		return s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7);
 	}
 
 	@Override
 	public long previousLong() {
 		long s = state;
 		state -= 7777777777777777777L;
-		s ^= s >>> 28;
+		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
 		s += s * s | 77L;
-		return s ^ s >>> 27;
+		return s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7);
 	}
 
 	@Override
 	public int next(int bits) {
 		long s = (state += 7777777777777777777L);
-		s ^= s >>> 28;
+		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
 		s += s * s | 77L;
-		return (int) (s ^ s >>> 27) >>> 32 - bits;
+		return (int) (s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7)) >>> 32 - bits;
 	}
 
 	@Override
 	public long skip(long advance) {
 		long s = (state += 7777777777777777777L * advance);
-		s ^= s >>> 28;
+		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
 		s += s * s | 77L;
-		return s ^ s >>> 27;
+		return s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7);
 
 	}
 
 	@Override
-	public CounterQoaxsRandom copy() {
-		return new CounterQoaxsRandom(state);
+	public CounterQoaxrRandom copy() {
+		return new CounterQoaxrRandom(state);
 	}
 
 	@Override
@@ -205,18 +205,18 @@ public class CounterQoaxsRandom extends EnhancedRandom {
 		if (o == null || getClass() != o.getClass())
 			return false;
 
-		CounterQoaxsRandom that = (CounterQoaxsRandom) o;
+		CounterQoaxrRandom that = (CounterQoaxrRandom) o;
 
 		return state == that.state;
 	}
 
 	@Override
 	public String toString() {
-		return "CounterQoaxsRandom{state=" + (state) + "L}";
+		return "CounterQoaxrRandom{state=" + (state) + "L}";
 	}
 
 	public static void main(String[] args) {
-		CounterQoaxsRandom random = new CounterQoaxsRandom(-1L);
+		CounterQoaxrRandom random = new CounterQoaxrRandom(-1L);
 		{
 			int n0 = random.nextInt();
 			int n1 = random.nextInt();
@@ -243,7 +243,7 @@ public class CounterQoaxsRandom extends EnhancedRandom {
 			System.out.println(Base.BASE16.unsigned(n4) + " vs. " + Base.BASE16.unsigned(p4));
 			System.out.println(Base.BASE16.unsigned(n5) + " vs. " + Base.BASE16.unsigned(p5));
 		}
-		random = new CounterQoaxsRandom(-1L);
+		random = new CounterQoaxrRandom(-1L);
 		{
 			long n0 = random.nextLong(); System.out.printf("state: 0x%016XL\n", random.state);
 			long n1 = random.nextLong(); System.out.printf("state: 0x%016XL\n", random.state);
