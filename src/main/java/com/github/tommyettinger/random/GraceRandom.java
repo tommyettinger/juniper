@@ -99,7 +99,7 @@ public class GraceRandom extends EnhancedRandom {
 	 * Creates a new GraceRandom with a random state.
 	 */
 	public GraceRandom() {
-		setStreamIdentifier((int) EnhancedRandom.seedFromMath());
+		setStreamIdentifier(EnhancedRandom.intSeedFromMath());
 		stateA = EnhancedRandom.seedFromMath();
 		stateB = EnhancedRandom.seedFromMath();
 		stateC = EnhancedRandom.seedFromMath();

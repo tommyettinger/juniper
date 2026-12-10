@@ -92,7 +92,7 @@ public class Xoshiro160RoadroxoRandom extends Enhanced32Random {
 	 * Creates a new Xoshiro160RoadroxoRandom with a random state.
 	 */
 	public Xoshiro160RoadroxoRandom() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

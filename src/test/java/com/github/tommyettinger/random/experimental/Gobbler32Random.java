@@ -17,7 +17,7 @@
 
 package com.github.tommyettinger.random.experimental;
 
-import com.github.tommyettinger.random.EnhancedRandom;
+import com.github.tommyettinger.random.Enhanced32Random;
 
 import java.math.BigInteger;
 
@@ -25,7 +25,7 @@ import java.math.BigInteger;
  * A random number generator that is optimized for performance on 32-bit machines and with Google Web Toolkit, this uses
  * {@link Integer#numberOfLeadingZeros(int)} or its GWT equivalent, and has a period of exactly 2 to the 128.
  */
-public class Gobbler32Random extends EnhancedRandom {
+public class Gobbler32Random extends Enhanced32Random {
 	/**
 	 * The first state; can be any int.
 	 */
@@ -47,7 +47,7 @@ public class Gobbler32Random extends EnhancedRandom {
 	 * Creates a new Gobbler32Random with a random state.
 	 */
 	public Gobbler32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

@@ -77,8 +77,8 @@ public class Jamb32Random extends Enhanced32Random {
 	 */
 	public Jamb32Random() {
 		super();
-		stateA = (int) EnhancedRandom.seedFromMath();
-		stateB = (int) EnhancedRandom.seedFromMath();
+		stateA = Enhanced32Random.intSeedFromMath();
+		stateB = Enhanced32Random.intSeedFromMath();
 	}
 
 	/**

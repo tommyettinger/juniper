@@ -56,7 +56,7 @@ public class Jsf32Random extends Enhanced32Random {
 	 * Creates a new Jsf32Random with a random state.
 	 */
 	public Jsf32Random() {
-		this((int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

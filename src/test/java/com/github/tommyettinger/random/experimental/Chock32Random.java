@@ -17,7 +17,7 @@
 
 package com.github.tommyettinger.random.experimental;
 
-import com.github.tommyettinger.random.EnhancedRandom;
+import com.github.tommyettinger.random.Enhanced32Random;
 
 import java.math.BigInteger;
 
@@ -50,7 +50,7 @@ import static com.github.tommyettinger.digital.BitConversion.imul;
  * generator, so it calls {@link #nextInt()} internally when it can avoid calling {@link #nextLong()}.
  * There is also a GWT-specialized version using super-sourcing (so that version is only used on GWT).
  */
-public class Chock32Random extends EnhancedRandom {
+public class Chock32Random extends Enhanced32Random {
 
 	/**
 	 * The first state; can be any int.
@@ -73,7 +73,7 @@ public class Chock32Random extends EnhancedRandom {
 	 * Creates a new Chock32Random with a random state.
 	 */
 	public Chock32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

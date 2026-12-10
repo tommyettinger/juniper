@@ -64,7 +64,9 @@ public class Respite32Random extends Enhanced32Random {
 	 * Creates a new Respite32Random with a random state.
 	 */
 	public Respite32Random() {
-		this(EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(),
+			Enhanced32Random.intSeedFromMath(),
+			Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

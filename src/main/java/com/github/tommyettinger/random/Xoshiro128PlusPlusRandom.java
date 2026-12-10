@@ -73,7 +73,7 @@ public class Xoshiro128PlusPlusRandom extends Enhanced32Random {
 	 * Creates a new Xoshiro128PlusPlusRandom with a random state.
 	 */
 	public Xoshiro128PlusPlusRandom() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

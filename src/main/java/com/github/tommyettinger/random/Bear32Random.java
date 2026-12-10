@@ -54,7 +54,7 @@ public class Bear32Random extends Enhanced32Random {
 	 * Creates a new Bear32Random with a random state.
 	 */
 	public Bear32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

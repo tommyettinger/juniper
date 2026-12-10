@@ -19,7 +19,7 @@ package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.random.ChopRandom;
-import com.github.tommyettinger.random.EnhancedRandom;
+import com.github.tommyettinger.random.Enhanced32Random;
 import com.github.tommyettinger.random.Xoshiro160RoadroxoRandom;
 
 import java.math.BigInteger;
@@ -60,7 +60,7 @@ import static com.github.tommyettinger.digital.BitConversion.imul;
  * <br>
  * Based on <a href="https://prng.di.unimi.it/xoshiro128plusplus.c">this public-domain code</a> by Vigna and Blackman.
  */
-public class Xoshiro160GrittyRandom extends EnhancedRandom {
+public class Xoshiro160GrittyRandom extends Enhanced32Random {
 
 	/**
 	 * The first state; can be any int.
@@ -87,7 +87,7 @@ public class Xoshiro160GrittyRandom extends EnhancedRandom {
 	 * Creates a new Xoshiro160GrittyRandom with a random state.
 	 */
 	public Xoshiro160GrittyRandom() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

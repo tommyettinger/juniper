@@ -43,10 +43,10 @@ public class ChopRandom extends Enhanced32Random {
      * Creates a new ChopRandom with a random state.
      */
     public ChopRandom () {
-        this((int)EnhancedRandom.seedFromMath(),
-            (int)EnhancedRandom.seedFromMath(),
-            (int)EnhancedRandom.seedFromMath(),
-            (int)EnhancedRandom.seedFromMath());
+        this(Enhanced32Random.intSeedFromMath(),
+			Enhanced32Random.intSeedFromMath(),
+			Enhanced32Random.intSeedFromMath(),
+			Enhanced32Random.intSeedFromMath());
     }
 
     /**

@@ -66,7 +66,7 @@ public class Taxon32Random extends Enhanced32Random {
 	 * Creates a new Taxon32Random with a random state.
 	 */
 	public Taxon32Random() {
-		this((int) ((Math.random() - 0.5) * 0x1p32), (int) ((Math.random() - 0.5) * 0x1p32));
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

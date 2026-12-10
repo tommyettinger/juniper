@@ -18,6 +18,7 @@
 package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.Base;
+import com.github.tommyettinger.random.Enhanced32Random;
 import com.github.tommyettinger.random.EnhancedRandom;
 
 import java.math.BigInteger;
@@ -35,7 +36,7 @@ import static com.github.tommyettinger.digital.BitConversion.imul;
  * {@link com.github.tommyettinger.digital.BitConversion#imul(int, int)} and
  * {@link com.github.tommyettinger.digital.BitConversion#countLeadingZeros(int)} are important to how this works.
  */
-public class Taupe32Random extends EnhancedRandom {
+public class Taupe32Random extends Enhanced32Random {
 	/**
 	 * The first state; can be any int.
 	 */
@@ -49,7 +50,7 @@ public class Taupe32Random extends EnhancedRandom {
 	 * Creates a new Taupe32Random with a random state.
 	 */
 	public Taupe32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

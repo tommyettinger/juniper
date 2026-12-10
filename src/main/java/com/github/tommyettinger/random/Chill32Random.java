@@ -78,7 +78,7 @@ public class Chill32Random extends Enhanced32Random {
 	 * Creates a new Chill32Random with a random state.
 	 */
 	public Chill32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

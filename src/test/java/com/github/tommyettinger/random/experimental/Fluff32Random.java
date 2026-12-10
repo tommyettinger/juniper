@@ -18,6 +18,7 @@
 package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.Base;
+import com.github.tommyettinger.random.Enhanced32Random;
 import com.github.tommyettinger.random.EnhancedRandom;
 
 import java.math.BigInteger;
@@ -29,7 +30,7 @@ import static com.github.tommyettinger.digital.BitConversion.imul;
  * A random number generator that is optimized for performance on 32-bit machines and with Google Web Toolkit, this
  * has a period of exactly 2 to the 64. It passes 64TB of PractRand testing with no anomalies.
  */
-public class Fluff32Random extends EnhancedRandom {
+public class Fluff32Random extends Enhanced32Random {
 	/**
 	 * The first state; can be any int.
 	 */
@@ -43,7 +44,7 @@ public class Fluff32Random extends EnhancedRandom {
 	 * Creates a new Fluff32Random with a random state.
 	 */
 	public Fluff32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

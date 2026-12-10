@@ -18,7 +18,7 @@
 package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.BitConversion;
-import com.github.tommyettinger.random.EnhancedRandom;
+import com.github.tommyettinger.random.Enhanced32Random;
 
 import java.math.BigInteger;
 
@@ -63,7 +63,7 @@ import java.math.BigInteger;
  * 32-bit states.
  */
 @SuppressWarnings({"ShiftOutOfRange", "PointlessBitwiseExpression"})
-public class Lambeau32Random extends EnhancedRandom {
+public class Lambeau32Random extends Enhanced32Random {
 
 	/**
 	 * The first (XLCG) state; can be any int except 0.
@@ -83,9 +83,9 @@ public class Lambeau32Random extends EnhancedRandom {
 	 */
 	public Lambeau32Random() {
 		super();
-		stateA = (int) EnhancedRandom.seedFromMath();
-		stateB = (int) EnhancedRandom.seedFromMath();
-		stateC = (int) EnhancedRandom.seedFromMath();
+		stateA = Enhanced32Random.intSeedFromMath();
+		stateB = Enhanced32Random.intSeedFromMath();
+		stateC = Enhanced32Random.intSeedFromMath();
 	}
 
 	/**

@@ -17,6 +17,7 @@
 
 package com.github.tommyettinger.random.experimental;
 
+import com.github.tommyettinger.random.Enhanced32Random;
 import com.github.tommyettinger.random.EnhancedRandom;
 
 import java.math.BigInteger;
@@ -30,7 +31,7 @@ import java.math.BigInteger;
  * <br>
  * This passes 64TB of PractRand testing with no anomalies.
  */
-public class Rawr32Random extends EnhancedRandom {
+public class Rawr32Random extends Enhanced32Random {
 	/**
 	 * The first state; can be any int.
 	 */
@@ -52,7 +53,7 @@ public class Rawr32Random extends EnhancedRandom {
 	 * Creates a new Rawr32Random with a random state.
 	 */
 	public Rawr32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

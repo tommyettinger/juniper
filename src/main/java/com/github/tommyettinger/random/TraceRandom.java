@@ -111,7 +111,7 @@ public class TraceRandom extends EnhancedRandom {
 	 * Creates a new TraceRandom with a random state.
 	 */
 	public TraceRandom() {
-		setStreamIdentifier((int) EnhancedRandom.seedFromMath());
+		setStreamIdentifier(EnhancedRandom.intSeedFromMath());
 		stateA = EnhancedRandom.seedFromMath();
 		stateB = EnhancedRandom.seedFromMath();
 		stateC = EnhancedRandom.seedFromMath();

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2025 See AUTHORS file.
+ * Copyright (c) 2022-2026 See AUTHORS file.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@ package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.BitConversion;
 import com.github.tommyettinger.random.Enhanced32Random;
-import com.github.tommyettinger.random.EnhancedRandom;
 
 import java.math.BigInteger;
 
@@ -29,12 +28,17 @@ import java.math.BigInteger;
  * This generator natively generates 32-bit results, and has three 32-bit states. It has the maximum period for a
  * generator with its state size, at (2 to the 96) exactly. All int values are valid for each state.
  * <br>
- * This passes 256TB of PractRand with no anomalies.
+ * This passes 256TB of PractRand with no anomalies. It passes ICE and IICE tests from the second frame. That means this
+ * can be used as a hashing function of 2 int inputs, and probably 3, if one output is discarded first.
+ * <br>
+ * This generator is probably not very fast, but really, who even knows on web targets... Every browser, JS engine, OS
+ * difference, and so on can affect performance. Its period is good enough for just about anything a browser might be
+ * expected to do, at 2 to the 96.
  */
 public class Coop32Random extends Enhanced32Random {
 
 	/**
-	 * The first (XLCG) state; can be any int except 0.
+	 * The first (counter) state; can be any int except 0.
 	 */
 	protected int stateA;
 	/**
@@ -42,7 +46,7 @@ public class Coop32Random extends Enhanced32Random {
 	 */
 	protected int stateB;
 	/**
-	 * The thirc (dependent counter) state; can be any int.
+	 * The third (dependent counter) state; can be any int.
 	 */
 	protected int stateC;
 
@@ -51,9 +55,9 @@ public class Coop32Random extends Enhanced32Random {
 	 */
 	public Coop32Random() {
 		super();
-		stateA = (int) EnhancedRandom.seedFromMath();
-		stateB = (int) EnhancedRandom.seedFromMath();
-		stateC = (int) EnhancedRandom.seedFromMath();
+		stateA = Enhanced32Random.intSeedFromMath();
+		stateB = Enhanced32Random.intSeedFromMath();
+		stateC = Enhanced32Random.intSeedFromMath();
 	}
 
 	/**

@@ -19,7 +19,7 @@ package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.BitConversion;
 import com.github.tommyettinger.digital.MathTools;
-import com.github.tommyettinger.random.EnhancedRandom;
+import com.github.tommyettinger.random.Enhanced32Random;
 
 import java.math.BigInteger;
 
@@ -30,7 +30,7 @@ import static com.github.tommyettinger.digital.BitConversion.imul;
  * <br>
  * This implements all optional methods in EnhancedRandom except {@link #skip(long)}.
  */
-public class Cover32Random extends EnhancedRandom {
+public class Cover32Random extends Enhanced32Random {
 
 	/**
 	 * The first state; may be any int.
@@ -53,7 +53,7 @@ public class Cover32Random extends EnhancedRandom {
 	 * Creates a new Cover32Random with a random state.
 	 */
 	public Cover32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

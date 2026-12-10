@@ -18,7 +18,7 @@
 package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.BitConversion;
-import com.github.tommyettinger.random.EnhancedRandom;
+import com.github.tommyettinger.random.Enhanced32Random;
 
 import java.math.BigInteger;
 
@@ -34,7 +34,7 @@ import java.math.BigInteger;
  * Assuming you can remember the operations involved and a few constants, this uses only relatively "memorable" numbers,
  * so this could be pulled up in an interview or some similar memory-based situation.
  */
-public class Hoofsy32Random extends EnhancedRandom {
+public class Hoofsy32Random extends Enhanced32Random {
 
 	/**
 	 * The first (dependent counter) state; can be any int except 0.
@@ -50,8 +50,8 @@ public class Hoofsy32Random extends EnhancedRandom {
 	 */
 	public Hoofsy32Random() {
 		super();
-		stateA = (int) EnhancedRandom.seedFromMath();
-		stateB = (int) EnhancedRandom.seedFromMath();
+		stateA = Enhanced32Random.intSeedFromMath();
+		stateB = Enhanced32Random.intSeedFromMath();
 	}
 
 	/**

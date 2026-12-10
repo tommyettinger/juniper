@@ -18,6 +18,7 @@
 package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.Base;
+import com.github.tommyettinger.random.Enhanced32Random;
 import com.github.tommyettinger.random.EnhancedRandom;
 
 import java.math.BigInteger;
@@ -31,7 +32,7 @@ import java.math.BigInteger;
  * It also was meant to work on GWT without needing super-sourcing; most generators either use long math and so are much
  * slower on GWT, or use int math but need super-sourcing to avoid eventually losing precision.
  */
-public class Taxman32Random extends EnhancedRandom {
+public class Taxman32Random extends Enhanced32Random {
 	/**
 	 * The first state; can be any int.
 	 */
@@ -45,7 +46,7 @@ public class Taxman32Random extends EnhancedRandom {
 	 * Creates a new Taxman32Random with a random state.
 	 */
 	public Taxman32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**

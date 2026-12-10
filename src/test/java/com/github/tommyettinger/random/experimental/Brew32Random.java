@@ -18,7 +18,7 @@
 package com.github.tommyettinger.random.experimental;
 
 import com.github.tommyettinger.digital.Base;
-import com.github.tommyettinger.random.EnhancedRandom;
+import com.github.tommyettinger.random.Enhanced32Random;
 
 import java.math.BigInteger;
 
@@ -45,7 +45,7 @@ import java.math.BigInteger;
  */
 // GWT actually needs these.
 @SuppressWarnings({"PointlessBitwiseExpression"})
-public class Brew32Random extends EnhancedRandom {
+public class Brew32Random extends Enhanced32Random {
 
 	/**
 	 * The first state; can be any int.
@@ -69,7 +69,7 @@ public class Brew32Random extends EnhancedRandom {
 	 * Creates a new Choo32Random with a random state.
 	 */
 	public Brew32Random() {
-		this((int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath(), (int) EnhancedRandom.seedFromMath());
+		this(Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath(), Enhanced32Random.intSeedFromMath());
 	}
 
 	/**
