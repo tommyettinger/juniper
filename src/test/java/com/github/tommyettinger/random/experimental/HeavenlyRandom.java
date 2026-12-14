@@ -204,9 +204,9 @@ public class HeavenlyRandom extends EnhancedRandom {
 	public long nextLong() {
 		long x = stateA ^ stateB;
 		stateB += BitConversion.countLeadingZeros(stateA += 7777777777777777777L);
-		x ^= x >>> 28;
+		x ^= (x << 14 | x >>> 50) ^ (x << 41 | x >>> 23);
 		x += x * x | 77;
-		return x ^ x >>> 27;
+		return x ^ (x << 35 | x >>> 29) ^ (x << 53 | x >>> 11);
 	}
 
 	@Override
@@ -214,18 +214,18 @@ public class HeavenlyRandom extends EnhancedRandom {
 		stateB -= BitConversion.countLeadingZeros(stateA);
 		stateA -= 7777777777777777777L;
 		long x = stateA ^ stateB;
-		x ^= x >>> 28;
+		x ^= (x << 14 | x >>> 50) ^ (x << 41 | x >>> 23);
 		x += x * x | 77;
-		return x ^ x >>> 27;
+		return x ^ (x << 35 | x >>> 29) ^ (x << 53 | x >>> 11);
 	}
 
 	@Override
 	public int next(int bits) {
 		long x = stateA ^ stateB;
 		stateB += BitConversion.countLeadingZeros(stateA += 7777777777777777777L);
-		x ^= x >>> 28;
+		x ^= (x << 14 | x >>> 50) ^ (x << 41 | x >>> 23);
 		x += x * x | 77;
-		return (int) (x ^ x >>> 27) >>> (32 - bits);
+		return (int) (x ^ (x << 35 | x >>> 29) ^ (x << 53 | x >>> 11)) >>> (32 - bits);
 	}
 
 
