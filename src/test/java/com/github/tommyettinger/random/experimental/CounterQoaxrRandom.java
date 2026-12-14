@@ -42,7 +42,9 @@ import java.util.Random;
  * This class is an {@link EnhancedRandom} from juniper and is also a JDK {@link Random} as a result.
  * <br>
  * This doesn't randomize the seed when given one with {@link #setSeed(long)}, but the
- * results are decorrelated well even for sequential seeds after one generation.
+ * results are decorrelated well for the higher bits even for sequential seeds after one generation. For low bits, such
+ * as the even-odd bit, the results are always somewhat non-random. They're still hard to predict given only partial
+ * outputs, though.
  * <br>
  * This implements all methods from {@link EnhancedRandom}, including the {@link #skip(long)} method. It
  * implements {@link #previousLong()} without using skip().
@@ -162,34 +164,34 @@ public class CounterQoaxrRandom extends EnhancedRandom {
 	@Override
 	public long nextLong() {
 		long s = (state += 7777777777777777777L);
-		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
+		s ^= (s << 17 | s >>> 47) ^ (s << 27 | s >>> 37);
 		s += s * s | 77L;
-		return s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7);
+		return s ^ (s << 37 | s >>> 27) ^ (s << 47 | s >>> 17);
 	}
 
 	@Override
 	public long previousLong() {
 		long s = state;
 		state -= 7777777777777777777L;
-		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
+		s ^= (s << 17 | s >>> 47) ^ (s << 27 | s >>> 37);
 		s += s * s | 77L;
-		return s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7);
+		return s ^ (s << 37 | s >>> 27) ^ (s << 47 | s >>> 17);
 	}
 
 	@Override
 	public int next(int bits) {
 		long s = (state += 7777777777777777777L);
-		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
+		s ^= (s << 17 | s >>> 47) ^ (s << 27 | s >>> 37);
 		s += s * s | 77L;
-		return (int) (s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7)) >>> 32 - bits;
+		return (int) (s ^ (s << 37 | s >>> 27) ^ (s << 47 | s >>> 17)) >>> 32 - bits;
 	}
 
 	@Override
 	public long skip(long advance) {
 		long s = (state += 7777777777777777777L * advance);
-		s ^= (s << 47 | s >>> 17) ^ (s << 7 | s >>> 57);
+		s ^= (s << 17 | s >>> 47) ^ (s << 27 | s >>> 37);
 		s += s * s | 77L;
-		return s ^ (s << 37 | s >>> 27) ^ (s << 57 | s >>> 7);
+		return s ^ (s << 37 | s >>> 27) ^ (s << 47 | s >>> 17);
 
 	}
 
