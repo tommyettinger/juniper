@@ -202,30 +202,29 @@ public class HeavenlyRandom extends EnhancedRandom {
 
 	@Override
 	public long nextLong() {
-		long x = stateA ^ stateB;
-		stateB += BitConversion.countLeadingZeros(stateA += 7777777777777777777L);
-		x ^= (x << 14 | x >>> 50) ^ (x << 41 | x >>> 23);
-		x += x * x | 77;
-		return x ^ (x << 35 | x >>> 29) ^ (x << 53 | x >>> 11);
+		long x = stateB += BitConversion.countLeadingZeros(stateA += 7777777777777777777L);
+		x ^= (x << 17 | x >>> 47) ^ (x << 27 | x >>> 37) ^ stateA;
+		x += (x * x | 77) - stateA;
+		return x ^ (x << 37 | x >>> 27) ^ (x << 47 | x >>> 17) ^ stateA;
 	}
 
 	@Override
 	public long previousLong() {
+		long x = stateB;
 		stateB -= BitConversion.countLeadingZeros(stateA);
+		x ^= (x << 17 | x >>> 47) ^ (x << 27 | x >>> 37) ^ stateA;
+		x += (x * x | 77) - stateA;
+		x ^= (x << 37 | x >>> 27) ^ (x << 47 | x >>> 17) ^ stateA;
 		stateA -= 7777777777777777777L;
-		long x = stateA ^ stateB;
-		x ^= (x << 14 | x >>> 50) ^ (x << 41 | x >>> 23);
-		x += x * x | 77;
-		return x ^ (x << 35 | x >>> 29) ^ (x << 53 | x >>> 11);
+		return x;
 	}
 
 	@Override
 	public int next(int bits) {
-		long x = stateA ^ stateB;
-		stateB += BitConversion.countLeadingZeros(stateA += 7777777777777777777L);
-		x ^= (x << 14 | x >>> 50) ^ (x << 41 | x >>> 23);
-		x += x * x | 77;
-		return (int) (x ^ (x << 35 | x >>> 29) ^ (x << 53 | x >>> 11)) >>> (32 - bits);
+		long x = stateB += BitConversion.countLeadingZeros(stateA += 7777777777777777777L);
+		x ^= (x << 17 | x >>> 47) ^ (x << 27 | x >>> 37) ^ stateA;
+		x += (x * x | 77) - stateA;
+		return (int) (x ^ (x << 37 | x >>> 27) ^ (x << 47 | x >>> 17) ^ stateA) >>> (32 - bits);
 	}
 
 
