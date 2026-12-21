@@ -1,3 +1,8 @@
+[0.11.1]
+- The "don't care" random seed algorithm now should be a little faster for any int seeds, because it avoids generating a whole long when a single int suffices.
+- TriMixRandom is new, and acts a lot like Goblin3Random with some adjustments (it should be less correlated early on).
+- The dependency on digital is now 0.10.4, which is a backwards-compatible release with digital 0.10.3 .
+
 [0.11.0]
 - [SEED BREAKING, POTENTIALLY] EnhancedRandom.fixGamma() and rateGamma() now have stricter criteria for gammas, and treat gammas that are too close to 0 either as rejected candidates or the worst rating.
 - TraceRandom is unaffected by the above seed breaking change because it uses a backwards-compatible variant on fixGamma().

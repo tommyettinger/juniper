@@ -15,22 +15,28 @@
  *
  */
 
-package com.github.tommyettinger.random.experimental;
+package com.github.tommyettinger.random;
 
-import com.github.tommyettinger.digital.Base;
 import com.github.tommyettinger.digital.BitConversion;
-import com.github.tommyettinger.random.EnhancedRandom;
 
 import java.math.BigInteger;
 
 /**
- * Passes 256TB of PractRand testing with no anomalies. Passes ICE/IICE tests.
+ * A relatively-long-period generator that does some output mixing on each of its three states, then just sums those
+ * mixes to return. The state transition is like {@link OrbitalRandom} or even more like
+ * {@link Goblin3Random}, using three 64-bit states, but uses the mixed output as part of the state transition.
+ * <br>
+ * Passes 256TB of PractRand testing with no anomalies. Passes ICE/IICE tests, though the lowest bits of
+ * {@link #nextLong()} are correlated for about 2 or 3 generations.
+ * <br>
  * Period is 2 to the 192, with one stream.
+ * <br>
+ * Previously called TriopsReducedRandom; the full algorithm TriopsRandom used turned out to do more work than needed.
  */
-public class TriopsReducedRandom extends EnhancedRandom {
+public class TriMixRandom extends EnhancedRandom {
 	@Override
 	public String getTag() {
-		return "TpRR";
+		return "TiMR";
 	}
 
 	/**
@@ -64,46 +70,46 @@ public class TriopsReducedRandom extends EnhancedRandom {
 	protected long stateC;
 
 	/**
-	 * Creates a new TriopsRandom with a random state.
+	 * Creates a new TriMixRandom with a random state.
 	 */
-	public TriopsReducedRandom() {
+	public TriMixRandom() {
 		stateA = EnhancedRandom.seedFromMath();
 		stateB = EnhancedRandom.seedFromMath();
 		stateC = EnhancedRandom.seedFromMath();
 	}
 
 	/**
-	 * Creates a new TriopsRandom with the given seed; all {@code long} values are permitted.
+	 * Creates a new TriMixRandom with the given seed; all {@code long} values are permitted.
 	 * The seed will be passed to {@link #setSeed(long)} to attempt to adequately distribute the seed randomly.
 	 *
 	 * @param seed any {@code long} value
 	 */
-	public TriopsReducedRandom(long seed) {
+	public TriMixRandom(long seed) {
 		setSeed(seed);
 	}
 
 	/**
-	 * Creates a new TriopsRandom with the given two states; all {@code long} values are permitted.
+	 * Creates a new TriMixRandom with the given two states; all {@code long} values are permitted.
 	 * These states will be used verbatim for stateA and stateB. stateC will be assigned 1.
 	 *
 	 * @param stateA any {@code long} value
 	 * @param stateB any {@code long} value
 	 */
-	public TriopsReducedRandom(long stateA, long stateB) {
+	public TriMixRandom(long stateA, long stateB) {
 		this.stateA = stateA;
 		this.stateB = stateB;
 		this.stateC = 1L;
 	}
 
 	/**
-	 * Creates a new TriopsRandom with the given three states; all {@code long} values are permitted.
+	 * Creates a new TriMixRandom with the given three states; all {@code long} values are permitted.
 	 * These states will be used verbatim.
 	 *
 	 * @param stateA any {@code long} value
 	 * @param stateB any {@code long} value
 	 * @param stateC any {@code long} value
 	 */
-	public TriopsReducedRandom(long stateA, long stateB, long stateC) {
+	public TriMixRandom(long stateA, long stateB, long stateC) {
 		this.stateA = stateA;
 		this.stateB = stateB;
 		this.stateC = stateC;
@@ -283,8 +289,8 @@ public class TriopsReducedRandom extends EnhancedRandom {
 	}
 
 	@Override
-	public TriopsReducedRandom copy() {
-		return new TriopsReducedRandom(stateA, stateB, stateC);
+	public TriMixRandom copy() {
+		return new TriMixRandom(stateA, stateB, stateC);
 	}
 
 	@Override
@@ -294,68 +300,68 @@ public class TriopsReducedRandom extends EnhancedRandom {
 		if (o == null || getClass() != o.getClass())
 			return false;
 
-		TriopsReducedRandom that = (TriopsReducedRandom) o;
+		TriMixRandom that = (TriMixRandom) o;
 
 		return stateA == that.stateA && stateB == that.stateB && stateC == that.stateC;
 	}
 
 	public String toString() {
-		return "TriopsRandom{" + "stateA=" + (stateA) + "L, stateB=" + (stateB) + "L, stateC=" + (stateC) + "L}";
+		return "TriMixRandom{" + "stateA=" + (stateA) + "L, stateB=" + (stateB) + "L, stateC=" + (stateC) + "L}";
 	}
 
-	public static void main(String[] args) {
-		EnhancedRandom random = new TriopsReducedRandom(1L);
-		{
-			int n0 = random.nextInt();
-			int n1 = random.nextInt();
-			int n2 = random.nextInt();
-			int n3 = random.nextInt();
-			int n4 = random.nextInt();
-			int n5 = random.nextInt();
-			int p5 = random.previousInt();
-			int p4 = random.previousInt();
-			int p3 = random.previousInt();
-			int p2 = random.previousInt();
-			int p1 = random.previousInt();
-			int p0 = random.previousInt();
-			System.out.println(n0 == p0);
-			System.out.println(n1 == p1);
-			System.out.println(n2 == p2);
-			System.out.println(n3 == p3);
-			System.out.println(n4 == p4);
-			System.out.println(n5 == p5);
-			System.out.println(Base.BASE16.unsigned(n0) + " vs. " + Base.BASE16.unsigned(p0));
-			System.out.println(Base.BASE16.unsigned(n1) + " vs. " + Base.BASE16.unsigned(p1));
-			System.out.println(Base.BASE16.unsigned(n2) + " vs. " + Base.BASE16.unsigned(p2));
-			System.out.println(Base.BASE16.unsigned(n3) + " vs. " + Base.BASE16.unsigned(p3));
-			System.out.println(Base.BASE16.unsigned(n4) + " vs. " + Base.BASE16.unsigned(p4));
-			System.out.println(Base.BASE16.unsigned(n5) + " vs. " + Base.BASE16.unsigned(p5));
-		}
-		{
-			long n0 = random.nextLong();
-			long n1 = random.nextLong();
-			long n2 = random.nextLong();
-			long n3 = random.nextLong();
-			long n4 = random.nextLong();
-			long n5 = random.nextLong();
-			long p5 = random.previousLong();
-			long p4 = random.previousLong();
-			long p3 = random.previousLong();
-			long p2 = random.previousLong();
-			long p1 = random.previousLong();
-			long p0 = random.previousLong();
-			System.out.println(n0 == p0);
-			System.out.println(n1 == p1);
-			System.out.println(n2 == p2);
-			System.out.println(n3 == p3);
-			System.out.println(n4 == p4);
-			System.out.println(n5 == p5);
-			System.out.println(Base.BASE16.unsigned(n0) + " vs. " + Base.BASE16.unsigned(p0));
-			System.out.println(Base.BASE16.unsigned(n1) + " vs. " + Base.BASE16.unsigned(p1));
-			System.out.println(Base.BASE16.unsigned(n2) + " vs. " + Base.BASE16.unsigned(p2));
-			System.out.println(Base.BASE16.unsigned(n3) + " vs. " + Base.BASE16.unsigned(p3));
-			System.out.println(Base.BASE16.unsigned(n4) + " vs. " + Base.BASE16.unsigned(p4));
-			System.out.println(Base.BASE16.unsigned(n5) + " vs. " + Base.BASE16.unsigned(p5));
-		}
-	}
+//	public static void main(String[] args) {
+//		EnhancedRandom random = new TriMixRandom(1L);
+//		{
+//			int n0 = random.nextInt();
+//			int n1 = random.nextInt();
+//			int n2 = random.nextInt();
+//			int n3 = random.nextInt();
+//			int n4 = random.nextInt();
+//			int n5 = random.nextInt();
+//			int p5 = random.previousInt();
+//			int p4 = random.previousInt();
+//			int p3 = random.previousInt();
+//			int p2 = random.previousInt();
+//			int p1 = random.previousInt();
+//			int p0 = random.previousInt();
+//			System.out.println(n0 == p0);
+//			System.out.println(n1 == p1);
+//			System.out.println(n2 == p2);
+//			System.out.println(n3 == p3);
+//			System.out.println(n4 == p4);
+//			System.out.println(n5 == p5);
+//			System.out.println(Base.BASE16.unsigned(n0) + " vs. " + Base.BASE16.unsigned(p0));
+//			System.out.println(Base.BASE16.unsigned(n1) + " vs. " + Base.BASE16.unsigned(p1));
+//			System.out.println(Base.BASE16.unsigned(n2) + " vs. " + Base.BASE16.unsigned(p2));
+//			System.out.println(Base.BASE16.unsigned(n3) + " vs. " + Base.BASE16.unsigned(p3));
+//			System.out.println(Base.BASE16.unsigned(n4) + " vs. " + Base.BASE16.unsigned(p4));
+//			System.out.println(Base.BASE16.unsigned(n5) + " vs. " + Base.BASE16.unsigned(p5));
+//		}
+//		{
+//			long n0 = random.nextLong();
+//			long n1 = random.nextLong();
+//			long n2 = random.nextLong();
+//			long n3 = random.nextLong();
+//			long n4 = random.nextLong();
+//			long n5 = random.nextLong();
+//			long p5 = random.previousLong();
+//			long p4 = random.previousLong();
+//			long p3 = random.previousLong();
+//			long p2 = random.previousLong();
+//			long p1 = random.previousLong();
+//			long p0 = random.previousLong();
+//			System.out.println(n0 == p0);
+//			System.out.println(n1 == p1);
+//			System.out.println(n2 == p2);
+//			System.out.println(n3 == p3);
+//			System.out.println(n4 == p4);
+//			System.out.println(n5 == p5);
+//			System.out.println(Base.BASE16.unsigned(n0) + " vs. " + Base.BASE16.unsigned(p0));
+//			System.out.println(Base.BASE16.unsigned(n1) + " vs. " + Base.BASE16.unsigned(p1));
+//			System.out.println(Base.BASE16.unsigned(n2) + " vs. " + Base.BASE16.unsigned(p2));
+//			System.out.println(Base.BASE16.unsigned(n3) + " vs. " + Base.BASE16.unsigned(p3));
+//			System.out.println(Base.BASE16.unsigned(n4) + " vs. " + Base.BASE16.unsigned(p4));
+//			System.out.println(Base.BASE16.unsigned(n5) + " vs. " + Base.BASE16.unsigned(p5));
+//		}
+//	}
 }

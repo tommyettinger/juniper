@@ -23,7 +23,7 @@ import com.github.tommyettinger.random.Enhanced32Random;
 import java.math.BigInteger;
 
 /**
- * Like {@link TriopsReducedRandom} but 32-bit.
+ * Like {@link com.github.tommyettinger.random.TriMixRandom} but 32-bit.
  * <br>
  * This generator natively generates 32-bit results, and has three 32-bit states. It has the maximum period for a
  * generator with its state size, at (2 to the 96) exactly. All int values are valid for each state.
