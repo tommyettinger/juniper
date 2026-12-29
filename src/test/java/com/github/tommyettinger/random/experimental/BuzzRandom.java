@@ -26,6 +26,9 @@ import java.math.BigInteger;
  * A 192-bit-state generator that uses very few operations, and limits itself to ARX ones.
  * This has a guaranteed minimum period of 2 to the 64.
  * It passes 256TB of PractRand testing with no anomalies.
+ * It passes Initial Correlation Evaluation tests but not Immediate Initial Correlation Evaluation ones.
+ * It takes about 70 generations to escape correlation between numerically similar initial states, though this
+ * does fully escape correlation.
  * <br>
  * Why is the room spinning?
  */

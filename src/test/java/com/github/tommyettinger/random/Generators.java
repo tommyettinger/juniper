@@ -168,6 +168,7 @@ public final class Generators {
 		randomList.add(new CounterQoaxrRandom(1));
 		randomList.add(new Goblin3Random(1, 1, 1));
 		randomList.add(new TriMixRandom(1, 1, 1));
+		randomList.add(new BuzzRandom(1, 1, 1));
 	}
 
 	public static int randomCount = randomList.size();
