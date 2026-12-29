@@ -262,16 +262,14 @@ public class BuzzRandom extends EnhancedRandom {
 		return c;
 	}
 
-	//TODO: Not complete yet.
 	@Override
 	public long previousLong() {
-		final long a = stateA;
-		final long b = stateB;
-		final long c = stateC;
-		stateA = 0xD3833E804F4C574BL + a;
-		stateB = (b << 25 | b >>> 39) ^ a;
-		stateC = (c << 50 | c >>> 14) + b;
-		return c;
+		stateA -= 0xD3833E804F4C574BL;
+		stateB ^= stateA;
+		stateB = (stateB << 39 | stateB >>> 25);
+		stateC -= stateB;
+		stateC = (stateC << 14 | stateC >>> 50);
+		return stateC;
 	}
 
 	@Override
