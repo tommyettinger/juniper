@@ -23,7 +23,7 @@ import com.github.tommyettinger.random.EnhancedRandom;
 /**
  * A three-parameter distribution with infinite range that allows configuration directly from three quantile results,
  * a symmetric percentile triplet (SPT) approach. Here, you provide the result that occurs more often than 10% of
- * samples, the result that occurs more often than 50% of samples, and the result that ocurs more often than 90% of
+ * samples, the result that occurs more often than 50% of samples, and the result that occurs more often than 90% of
  * samples. This calculates the rest, yielding a single-modal approximation that can skew high or low. Kurtosis cannot
  * be configured with this simpler version of the Metalog distribution, nor can multi-modal distributions.
  * <br>
@@ -36,7 +36,11 @@ public class MetalogDistribution extends Distribution {
 
 	@Override
 	public MetalogDistribution copy() {
-		return new MetalogDistribution(generator.copy(), a1, a2, a3);
+		MetalogDistribution dist = new MetalogDistribution(generator.copy(), 0.05, 0.5, 0.95);
+		dist.a1 = a1;
+		dist.a2 = a2;
+		dist.a3 = a3;
+		return dist;
 	}
 
 	private double a1;
@@ -79,6 +83,8 @@ public class MetalogDistribution extends Distribution {
 
 	/**
 	 * Uses an {@link AceRandom} and the given quantiles for 10%, 50%, and 90%.
+	 * If the given quantiles are invalid or infeasible by Metalog's definition, this throws an
+	 * {@link IllegalArgumentException}.
 	 */
 	public MetalogDistribution(double quantile10, double quantile50, double quantile90) {
 		this(new AceRandom(), quantile10, quantile50, quantile90);
@@ -86,6 +92,8 @@ public class MetalogDistribution extends Distribution {
 
 	/**
 	 * Uses the given EnhancedRandom directly. Uses the given quantiles for 10%, 50%, and 90%.
+	 * If the given quantiles are invalid or infeasible by Metalog's definition, this throws an
+	 * {@link IllegalArgumentException}.
 	 */
 	public MetalogDistribution(EnhancedRandom generator, double a1, double a2, double a3) {
 		this.generator = generator;
@@ -133,7 +141,7 @@ public class MetalogDistribution extends Distribution {
 	 */
 	@Override
 	public boolean setParameters(double a, double b, double c) {
-		if (!Double.isInfinite(a) && !Double.isNaN(a) && b > a && c > b) {
+		if (!Double.isInfinite(a) && !Double.isNaN(a) && a < b && b < c) {
 			double r = (b - a) / (c - a);
 			if(0.166578 < r && r < 1.0 - 0.166578) {
 				double logisticAlpha = Math.log(9.0);
